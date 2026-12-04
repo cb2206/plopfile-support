@@ -93,6 +93,8 @@ h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03
 section.block { padding: 40px 0; }
 h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.02em; margin: 0 0 10px; line-height: 1.15; }
 .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 26px; }
+/* An odd card out at the end spans the row. */
+.features > .feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
 .feature h3 { margin: 0 0 6px; font-size: 18px; }
 .feature p { margin: 0; color: var(--ink-2); font-size: 16px; }
@@ -155,4 +157,3 @@ details > :not(summary) { color: var(--ink-2); }
 /* Review fixes: dark-mode contrast of the step numbers, touch targets in the header. */
 @media (prefers-color-scheme: dark) { .steps li::before { color: var(--bg); } }
 @media (pointer: coarse) { .site-nav a { padding: 10px 0; } }
-.price-note { margin: 8px 0 0; font-size: 14px; color: var(--mute); max-width: 34em; }
